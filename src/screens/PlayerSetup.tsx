@@ -1,0 +1,134 @@
+import React from "react";
+import { Button, Typography, Grid, TextField, Input } from "@material-ui/core";
+
+import FaceIcon from "@material-ui/icons/Face";
+import GolfCourseIcon from "@material-ui/icons/GolfCourse";
+import MenuLayout from "../layouts/MenuLayout";
+import { grey } from "@material-ui/core/colors";
+import { changeRoute } from "../store/actions/navigationActions";
+import { StartScreen } from "./StartScreen";
+import {
+  setHolesToPlay,
+  updatePlayerSlot,
+  PlayerSlot
+} from "../store/actions/playerSetup/playerSetupActions";
+import { PlayerSetupState } from "../store/actions/playerSetup/playerSetupReducer";
+import { useDispatch, useSelector } from "react-redux";
+import { ApplicationState } from "../store/reducers";
+import { setScoreCards } from "../store/actions/game/gameActions";
+import { Game } from "./Game/Game";
+
+const PlayerSetup = () => {
+  const dispatch = useDispatch();
+
+  const onFinish = (slots: PlayerSlot[], numberOfHolesToPlay: number) => {
+    dispatch(setScoreCards(slots, numberOfHolesToPlay));
+    dispatch(changeRoute(Game.route));
+  };
+
+  const navigateToMenu = () => dispatch(changeRoute(StartScreen.route));
+
+  const { playerSlots, holesToPlay } = useSelector(
+    (state: ApplicationState): PlayerSetupState => state.playerSetup
+  );
+  const handleOnChange = (id: number, name: string) =>
+    dispatch(updatePlayerSlot(id, name));
+
+  const formIsValid: boolean = Boolean(
+    playerSlots.find((slot) => slot.name.length > 0)
+  );
+
+  return (
+    <MenuLayout>
+      <Grid container direction="column" alignItems="center" spacing={16}>
+        <Grid item>
+          <Typography variant="h2">
+            <span role="img" aria-label="golf game">
+              ⛳️
+            </span>
+          </Typography>
+        </Grid>
+
+        <Grid item>
+          <Typography variant="h5" align="center">
+            Please enter your names:
+          </Typography>
+          {playerSlots.map((slot, key) => (
+            <Grid
+              key={`slot-${key}`}
+              container
+              spacing={8}
+              alignItems="flex-end"
+              justify="center"
+            >
+              <Grid item>
+                <FaceIcon
+                  // show the face icon colored if a name is given
+                  style={{ color: slot.name ? slot.color : grey[500] }}
+                />
+              </Grid>
+              <Grid item>
+                <TextField
+                  className="player-input"
+                  label={`Player ${key + 1}`}
+                  value={slot.name}
+                  onChange={(e) => handleOnChange(key, e.target.value.trim())}
+                />
+              </Grid>
+            </Grid>
+          ))}
+        </Grid>
+
+        <Grid item>
+          <Typography variant="h5" align="center">
+            How many holes would you like to play?
+          </Typography>
+          <Grid container spacing={8} alignItems="flex-end" justify="center">
+            <Grid item>
+              <GolfCourseIcon />
+            </Grid>
+            <Grid item>
+              <Input
+                type="number"
+                value={holesToPlay}
+                onChange={(e) =>
+                  dispatch(setHolesToPlay(Number(e.target.value)))
+                }
+              />
+            </Grid>
+          </Grid>
+        </Grid>
+
+        <Grid item style={{ width: "100%" }}>
+          <Button
+            style={{ width: "100%" }}
+            disabled={!formIsValid}
+            size="large"
+            variant="contained"
+            color="primary"
+            onClick={() =>
+              onFinish(playerSlots.filter((slot) => slot.name), holesToPlay)
+            }
+          >
+            Start game
+          </Button>
+        </Grid>
+
+        <Grid item style={{ width: "100%" }}>
+          <Button
+            style={{ width: "100%" }}
+            size="large"
+            color="primary"
+            onClick={navigateToMenu}
+          >
+            Back to Menu
+          </Button>
+        </Grid>
+      </Grid>
+    </MenuLayout>
+  );
+};
+
+PlayerSetup.route = "player-setup";
+
+export { PlayerSetup };

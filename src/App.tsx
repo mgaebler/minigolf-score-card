@@ -1,33 +1,51 @@
-import React, { useState } from "react";
+import "./boostrap";
+import React from "react";
+import { Provider } from "react-redux";
+
 import "./App.css";
 import CssBaseline from "@material-ui/core/CssBaseline";
+import { MuiThemeProvider, createMuiTheme } from "@material-ui/core/styles";
+import configureStore from "./store/configureStore";
+import { loadState, saveState } from "./store/localstorage";
 
-import ScoreCardComp from "./container/ScoreCard/ScoreCard";
-import { Game } from "./models/Game";
-import { Player } from "./models/Player";
-import { PlayerSetup } from "./container/PlayerSetup";
+import { initialPlayerSetupState } from "./store/actions/playerSetup/playerSetupReducer";
+import { Routes } from "./Routes";
+import throttle from "lodash.throttle";
+
+const theme = createMuiTheme({
+  typography: {
+    useNextVariants: true
+  }
+});
+
+const persistedState = loadState();
+const initialState = { playerSetup: initialPlayerSetupState };
+const store = configureStore({ ...initialState, ...persistedState });
+
+// persist on every store change but limit writes to 1 per second
+store.subscribe(
+  throttle(() => {
+    const state = store.getState();
+    const { navigation, game, playerSetup, gamesHistory } = state;
+
+    saveState({
+      ...initialState,
+      navigation,
+      game,
+      playerSetup,
+      gamesHistory
+    });
+  }, 1000)
+);
 
 const App: React.FC = () => {
-  const game = new Game();
-  const [, updateState] = useState();
   return (
-    <div className="App">
-      <CssBaseline />
-      {game.players.length === 0 ? (
-        <PlayerSetup
-          onFinish={(playersNames) => {
-            game.setPlayers(
-              playersNames.map((playerName) => new Player(playerName))
-            );
-            updateState(0);
-          }}
-        />
-      ) : (
-        game.scoreCards.map((scoreCard) => (
-          <ScoreCardComp key={scoreCard.player.name} scoreCard={scoreCard} />
-        ))
-      )}
-    </div>
+    <Provider store={store}>
+      <MuiThemeProvider theme={theme}>
+        <CssBaseline />
+        <Routes />
+      </MuiThemeProvider>
+    </Provider>
   );
 };
 
