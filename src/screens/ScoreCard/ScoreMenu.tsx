@@ -21,14 +21,10 @@ export const ScoreMenu = ({ value, onChange }: ScoreMenuInterface) => {
   }
 
   return (
-    <div>
-      <Fab
-        aria-controls="simple-menu"
-        aria-haspopup="true"
-        onClick={handleClick}
-      >
+    <div style={{ margin: 8 }}>
+      <Button variant="contained" aria-haspopup="true" onClick={handleClick}>
         {value}
-      </Fab>
+      </Button>
       <Menu
         id="simple-menu"
         anchorEl={anchorEl}
@@ -45,17 +41,23 @@ export const ScoreMenu = ({ value, onChange }: ScoreMenuInterface) => {
           horizontal: "center"
         }}
       >
-        {[1, 2, 3, 4, 5, 6, 7].map((value) => (
-          <Button
-            onClick={() => {
-              onChange(value);
-              handleClose();
-            }}
-            key={value}
-          >
-            {value}
-          </Button>
-        ))}
+        {[1, 2, 3, 4, 5, 6, 7, 0].map((value) => {
+          const isDeleteField = (value: number) => value === 0;
+          return (
+            <span key={value}>
+              <Button
+                onClick={() => {
+                  isDeleteField(value) ? onChange(value) : onChange(value);
+                  handleClose();
+                }}
+                key={value}
+              >
+                {isDeleteField(value) ? "x" : value}
+              </Button>
+              {value === 4 && <br />}
+            </span>
+          );
+        })}
       </Menu>
     </div>
   );
