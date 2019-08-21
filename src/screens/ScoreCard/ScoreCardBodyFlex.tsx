@@ -42,7 +42,7 @@ const useStyles = makeStyles((theme) => ({
     marginLeft: theme.spacing.unit * 2,
     marginRight: theme.spacing.unit * 2
   },
-
+  scoreCol: { textAlign: "center" },
   colorValid: { color: green[500] },
   colorNeutral: { color: grey[500] }
 }));
@@ -115,7 +115,9 @@ const ScoreCardBody = ({
       <div className={styles.tableHead}>
         <Grid container>
           <GridItem xs={holeColWidth}>Hole</GridItem>
-          <GridItem xs={scoreColWidth}>Score</GridItem>
+          <GridItem xs={scoreColWidth} className={styles.scoreCol}>
+            Score
+          </GridItem>
         </Grid>
       </div>
       {/* body row */}
@@ -127,7 +129,7 @@ const ScoreCardBody = ({
             <GridItem xs={holeColWidth}>{entry.name}</GridItem>
 
             {/* score entry */}
-            <GridItem xs={scoreColWidth}>
+            <GridItem xs={scoreColWidth} className={styles.scoreCol}>
               {/* <Input
                 id={entry.id}
                 type="number"
@@ -160,7 +162,9 @@ const ScoreCardBody = ({
         {/* footer row */}
         <Grid container>
           <GridItem xs={holeColWidth}>Total:</GridItem>
-          <GridItem xs={scoreColWidth}>{getTotalScore(entries)}</GridItem>
+          <GridItem xs={scoreColWidth} className={styles.scoreCol}>
+            {getTotalScore(entries)}
+          </GridItem>
         </Grid>
       </div>
     </div>
