@@ -118,7 +118,10 @@ const Game = (props: { game: IGame }) => {
           ))}
         </Tabs>
       </AppBar>
-      <SwipeableViews index={scoreCardIndex}>
+      <SwipeableViews
+        index={scoreCardIndex}
+        onChangeIndex={(index) => setScoreCardIndex(index)}
+      >
         {scoreCards.map((scoreCard: ScoreCard, key) => (
           <ScoreCardComp
             key={scoreCard.player.name}
