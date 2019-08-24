@@ -9,6 +9,8 @@ import GamesOverviewListItem from "./GamesOverviewListItem";
 import { useDispatch, useSelector } from "react-redux";
 import { ApplicationState } from "../../store/reducers";
 
+import yoga from "../../assets/icons/svg/002-yoga.svg";
+
 const GamesOverview = () => {
   const dispatch = useDispatch();
   const backToMenu = () => dispatch(changeRoute(StartScreen.route));
@@ -20,9 +22,7 @@ const GamesOverview = () => {
       <Grid container direction="column" alignItems="center" spacing={16}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
-            <span role="img" aria-label="golf">
-              🧘‍♀️ ⛳️
-            </span>
+            <img src={yoga} width={80} height={80} />
           </Typography>
         </Grid>
 

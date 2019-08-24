@@ -6,7 +6,10 @@ import MenuLayout from "../layouts/MenuLayout";
 import { changeRoute } from "../store/actions/navigationActions";
 import { PlayerSetup } from "./PlayerSetup";
 import { GamesOverview } from "./GamesHistoryOverview/GamesOverview";
+import { Credits } from "./Credits";
 import { useDispatch } from "react-redux";
+import clipboard from "../assets/icons/svg/009-clipboard.svg";
+import golfHole from "../assets/icons/svg/006-golf-hole.svg";
 
 const StartScreen = () => {
   const dispatch = useDispatch();
@@ -15,9 +18,8 @@ const StartScreen = () => {
       <Grid container direction="column" alignItems="center" spacing={16}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
-            <span role="img" aria-label="trophy">
-              ⛳️ 🏌️‍♀️
-            </span>
+            <img src={golfHole} width={64} height={64} />
+            <img src={clipboard} width={64} height={64} />
           </Typography>
         </Grid>
 
@@ -47,6 +49,16 @@ const StartScreen = () => {
             }
           >
             Games History
+          </Button>
+        </Grid>
+        <Grid item style={{ width: "100%" }}>
+          <Button
+            style={{ width: "100%" }}
+            size="large"
+            color="primary"
+            onClick={() => dispatch && dispatch(changeRoute(Credits.route))}
+          >
+            Credits
           </Button>
         </Grid>
       </Grid>

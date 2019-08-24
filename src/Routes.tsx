@@ -15,6 +15,7 @@ import { changeRoute } from "./store/actions/navigationActions";
 import { ApplicationState } from "./store/reducers";
 
 import { mockPlayers } from "./mockPlayers";
+import { Credits } from "./screens/Credits";
 
 export const Routes = () => {
   const dispatch = useDispatch();
@@ -49,6 +50,11 @@ export const Routes = () => {
           <Screen active={navigation.route === GamesOverview.route}>
             {/* use games in reverse order to make sure the last stands on top */}
             <GamesOverview />
+          </Screen>
+
+          <Screen active={navigation.route === Credits.route}>
+            {/* use games in reverse order to make sure the last stands on top */}
+            <Credits />
           </Screen>
         </Background>
       )}

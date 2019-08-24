@@ -18,6 +18,8 @@ import { ApplicationState } from "../store/reducers";
 import { setScoreCards } from "../store/actions/game/gameActions";
 import { Game } from "./Game/Game";
 
+import clipboard from "../assets/icons/svg/009-clipboard.svg";
+
 const PlayerSetup = () => {
   const dispatch = useDispatch();
 
@@ -43,9 +45,7 @@ const PlayerSetup = () => {
       <Grid container direction="column" alignItems="center" spacing={16}>
         <Grid item>
           <Typography variant="h2">
-            <span role="img" aria-label="golf game">
-              ⛳️
-            </span>
+            <img src={clipboard} width={64} height={64} />
           </Typography>
         </Grid>
 

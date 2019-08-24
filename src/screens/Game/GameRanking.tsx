@@ -8,6 +8,8 @@ import { changeRoute } from "../../store/actions/navigationActions";
 import { StartScreen } from "../StartScreen";
 import { useDispatch } from "react-redux";
 
+import trophy from "../../assets/icons/svg/003-trophy.svg";
+
 const GameRanking = ({ game }: { game: IGame }) => {
   const { scoreCards } = game;
   const dispatch = useDispatch();
@@ -20,9 +22,7 @@ const GameRanking = ({ game }: { game: IGame }) => {
       <Grid container direction="column" alignItems="center" spacing={16}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
-            <span role="img" aria-label="trophy">
-              🏆
-            </span>
+            <img src={trophy} width={80} height={80} />
           </Typography>
         </Grid>
 
