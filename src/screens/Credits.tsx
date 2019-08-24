@@ -34,10 +34,13 @@ const Credits = () => {
             textAlign: "center"
           }}
         >
-          <Typography>Programming and Concept Marian Gaebler</Typography>
+          <Typography variant="h5">Programming and Concept</Typography>
+          <Typography>Marian Gaebler, Verena Töpper</Typography>
+          <br />
+          <Typography variant="h5">Icons made by</Typography>
           <Typography>
-            Icons made by <a href="https://www.freepik.com/home">Freepik</a>{" "}
-            from <a href="http://www.flaticon.com">www.flaticon.com</a>
+            <a href="https://www.freepik.com/home">Freepik</a> from{" "}
+            <a href="http://www.flaticon.com">www.flaticon.com</a>
           </Typography>
         </Grid>
 
