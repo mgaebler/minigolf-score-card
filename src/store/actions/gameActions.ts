@@ -57,7 +57,8 @@ export const gameReducer = createReducer<IGame, Action>(initialGameState)
       endDate,
       isFinished: true
     };})
-  .handleAction(actions.setScoreCards,(state, action) => {const { slots, numberOfHoles } = action.payload;
+  .handleAction(actions.setScoreCards,(state, action) => {
+    const { slots, numberOfHoles } = action.payload;
     const players = slots.map(
       (slot: PlayerSlot) => new Player(slot.name, slot.color)
     );

@@ -37,7 +37,7 @@ export const initialPlayerSetupState: PlayerSetupState = {
 
 // prettier-ignore
 export const playerSetupReducer = createReducer<PlayerSetupState, PlayerSetupActionType>(initialPlayerSetupState)
-  .handleAction(actions.setHolesToPlay, (state, action) => ({ ...state, holesToPlay: action.payload }))
+  .handleAction(actions.setHolesToPlay, (state, action) => ({ ...state, holesToPlay: Number(action.payload) }))
   .handleAction(actions.updatePlayerSlot, (state, action) => {
     const { id, name } = action.payload;
       const updatedSlots: PlayerSlot[] = state.playerSlots.map(

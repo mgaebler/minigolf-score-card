@@ -4,7 +4,7 @@ import { Button, Typography, Grid } from "@material-ui/core";
 import MenuLayout from "../layouts/MenuLayout";
 
 import { changeRoute } from "../store/actions/navigationActions";
-import { PlayerSetup } from "./PlayerSetup";
+import { PlayerSetup } from "./PlayerSetup/PlayerSetup";
 import { GamesOverview } from "./GamesHistoryOverview/GamesOverview";
 import { Credits } from "./Credits";
 import { useDispatch } from "react-redux";

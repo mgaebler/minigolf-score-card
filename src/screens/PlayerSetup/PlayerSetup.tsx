@@ -1,24 +1,25 @@
 import React from "react";
-import { Button, Typography, Grid, TextField, Input } from "@material-ui/core";
+import { Button, Typography, Grid, TextField } from "@material-ui/core";
 
 import FaceIcon from "@material-ui/icons/Face";
 import GolfCourseIcon from "@material-ui/icons/GolfCourse";
-import MenuLayout from "../layouts/MenuLayout";
+import MenuLayout from "../../layouts/MenuLayout";
 import { grey } from "@material-ui/core/colors";
-import { changeRoute } from "../store/actions/navigationActions";
-import { StartScreen } from "./StartScreen";
+import { changeRoute } from "../../store/actions/navigationActions";
+import { StartScreen } from "../StartScreen";
 import {
   setHolesToPlay,
   updatePlayerSlot,
   PlayerSlot
-} from "../store/actions/playerSetupActions";
-import { PlayerSetupState } from "../store/actions/playerSetupActions";
+} from "../../store/actions/playerSetupActions";
+import { PlayerSetupState } from "../../store/actions/playerSetupActions";
 import { useDispatch, useSelector } from "react-redux";
-import { ApplicationState } from "../store/reducers";
-import { setScoreCards } from "../store/actions/gameActions";
-import { Game } from "./Game/Game";
+import { ApplicationState } from "../../store/reducers";
+import { setScoreCards } from "../../store/actions/gameActions";
+import { Game } from "../Game/Game";
 
-import clipboard from "../assets/icons/svg/009-clipboard.svg";
+import clipboard from "../../assets/icons/svg/009-clipboard.svg";
+import { HoleMenu } from "./HoleMenu";
 
 const PlayerSetup = () => {
   const dispatch = useDispatch();
@@ -33,7 +34,8 @@ const PlayerSetup = () => {
   const { playerSlots, holesToPlay } = useSelector(
     (state: ApplicationState): PlayerSetupState => state.playerSetup
   );
-  const handleOnChange = (id: number, name: string) =>
+
+  const handlePlayerSlotOnChange = (id: number, name: string) =>
     dispatch(updatePlayerSlot({ id, name }));
 
   const formIsValid: boolean = Boolean(
@@ -72,7 +74,9 @@ const PlayerSetup = () => {
                   className="player-input"
                   label={`Player ${key + 1}`}
                   value={slot.name}
-                  onChange={(e) => handleOnChange(key, e.target.value.trim())}
+                  onChange={(e) =>
+                    handlePlayerSlotOnChange(key, e.target.value.trim())
+                  }
                 />
               </Grid>
             </Grid>
@@ -81,19 +85,16 @@ const PlayerSetup = () => {
 
         <Grid item>
           <Typography variant="h5" align="center">
-            How many holes would you like to play?
+            How many holes <br /> would you like to play?
           </Typography>
           <Grid container spacing={8} alignItems="flex-end" justify="center">
             <Grid item>
               <GolfCourseIcon />
             </Grid>
             <Grid item>
-              <Input
-                type="number"
+              <HoleMenu
                 value={holesToPlay}
-                onChange={(e) =>
-                  dispatch(setHolesToPlay(Number(e.target.value)))
-                }
+                onChange={(value) => dispatch(setHolesToPlay(value))}
               />
             </Grid>
           </Grid>

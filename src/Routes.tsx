@@ -1,6 +1,6 @@
 import React from "react";
 
-import { PlayerSetup } from "./screens/PlayerSetup";
+import { PlayerSetup } from "./screens/PlayerSetup/PlayerSetup";
 import { Game } from "./screens/Game/Game";
 import { GameRanking } from "./screens/Game/GameRanking";
 import { Screen } from "./screens/Screen";
