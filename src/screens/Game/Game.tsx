@@ -14,13 +14,13 @@ import FaceIcon from "@material-ui/icons/Face";
 
 import { Theme } from "@material-ui/core/styles/createMuiTheme";
 import { IGame, gameIsComplete } from "../../store/models/Game";
-import { setGameFinished } from "../../store/actions/game/gameActions";
+import { setGameFinished } from "../../store/actions/gameActions";
 import { changeRoute } from "../../store/actions/navigationActions";
 import { GameRanking } from "./GameRanking";
 import { useDispatch } from "react-redux";
 import { FixedBottomContainer } from "../../components/BottomMenu";
 import { GameMenu } from "./GameMenu";
-import { addGameToHistory } from "../../store/actions/gamesHistory";
+import { addGameToHistory } from "../../store/actions/gamesHistoryActions";
 
 const useStyles = makeStyles((theme) => {
   return {

@@ -8,7 +8,7 @@ import { MuiThemeProvider, createMuiTheme } from "@material-ui/core/styles";
 import configureStore from "./store/configureStore";
 import { loadState, saveState } from "./store/localstorage";
 
-import { initialPlayerSetupState } from "./store/actions/playerSetup/playerSetupReducer";
+import { initialPlayerSetupState } from "./store/actions/playerSetupActions";
 import { Routes } from "./Routes";
 import throttle from "lodash.throttle";
 

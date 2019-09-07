@@ -7,10 +7,10 @@ import {
 } from "../../store/models/ScoreCard";
 import { ScoreCardEntry } from "../../store/models/ScoreCardEntry";
 
-import { Button, Grid, Input } from "@material-ui/core";
+import { Button, Grid } from "@material-ui/core";
 import CheckIcon from "@material-ui/icons/CheckCircle";
 import { grey, green } from "@material-ui/core/colors";
-import { updateScoreCardEntries } from "../../store/actions/game/gameActions";
+import { updateScoreCardEntries } from "../../store/actions/gameActions";
 import { makeStyles } from "@material-ui/styles";
 import { GridProps } from "@material-ui/core/Grid";
 import { useDispatch } from "react-redux";
@@ -73,15 +73,15 @@ const ScoreCardBody = ({
   const handleInput = (data: ScoreCardEntry, inputValue: string) => {
     dispatch &&
       dispatch(
-        updateScoreCardEntries(
-          scoreCard.id,
-          updateEntry(entries, {
+        updateScoreCardEntries({
+          id: scoreCard.id,
+          entries: updateEntry(entries, {
             id: data.id,
             name: data.name,
             par: data.par,
             score: Number(inputValue)
           })
-        )
+        })
       );
   };
 

@@ -11,11 +11,11 @@ import {
   setHolesToPlay,
   updatePlayerSlot,
   PlayerSlot
-} from "../store/actions/playerSetup/playerSetupActions";
-import { PlayerSetupState } from "../store/actions/playerSetup/playerSetupReducer";
+} from "../store/actions/playerSetupActions";
+import { PlayerSetupState } from "../store/actions/playerSetupActions";
 import { useDispatch, useSelector } from "react-redux";
 import { ApplicationState } from "../store/reducers";
-import { setScoreCards } from "../store/actions/game/gameActions";
+import { setScoreCards } from "../store/actions/gameActions";
 import { Game } from "./Game/Game";
 
 import clipboard from "../assets/icons/svg/009-clipboard.svg";
@@ -24,7 +24,7 @@ const PlayerSetup = () => {
   const dispatch = useDispatch();
 
   const onFinish = (slots: PlayerSlot[], numberOfHolesToPlay: number) => {
-    dispatch(setScoreCards(slots, numberOfHolesToPlay));
+    dispatch(setScoreCards({ slots, numberOfHoles: numberOfHolesToPlay }));
     dispatch(changeRoute(Game.route));
   };
 
@@ -34,7 +34,7 @@ const PlayerSetup = () => {
     (state: ApplicationState): PlayerSetupState => state.playerSetup
   );
   const handleOnChange = (id: number, name: string) =>
-    dispatch(updatePlayerSlot(id, name));
+    dispatch(updatePlayerSlot({ id, name }));
 
   const formIsValid: boolean = Boolean(
     playerSlots.find((slot) => slot.name.length > 0)
@@ -45,7 +45,7 @@ const PlayerSetup = () => {
       <Grid container direction="column" alignItems="center" spacing={16}>
         <Grid item>
           <Typography variant="h2">
-            <img src={clipboard} width={64} height={64} />
+            <img src={clipboard} width={64} height={64} alt="clipboard" />
           </Typography>
         </Grid>
 

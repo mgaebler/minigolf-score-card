@@ -18,8 +18,8 @@ const StartScreen = () => {
       <Grid container direction="column" alignItems="center" spacing={16}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
-            <img src={golfHole} width={64} height={64} />
-            <img src={clipboard} width={64} height={64} />
+            <img src={golfHole} width={64} height={64} alt="golf hole" />
+            <img src={clipboard} width={64} height={64} alt="clipboard" />
           </Typography>
         </Grid>
 

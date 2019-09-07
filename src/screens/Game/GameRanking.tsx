@@ -22,7 +22,7 @@ const GameRanking = ({ game }: { game: IGame }) => {
       <Grid container direction="column" alignItems="center" spacing={16}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
-            <img src={trophy} width={80} height={80} />
+            <img src={trophy} width={80} height={80} alt="trophy" />
           </Typography>
         </Grid>
 

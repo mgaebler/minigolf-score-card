@@ -8,23 +8,14 @@ import { StartScreen } from "./screens/StartScreen";
 import { GamesOverview } from "./screens/GamesHistoryOverview/GamesOverview";
 import { Background } from "./components/Background";
 
-import { useDispatch, useSelector } from "react-redux";
-import { setScoreCards } from "./store/actions/game/gameActions";
-import { changeRoute } from "./store/actions/navigationActions";
+import { useSelector } from "react-redux";
 
 import { ApplicationState } from "./store/reducers";
 
-import { mockPlayers } from "./mockPlayers";
 import { Credits } from "./screens/Credits";
 
 export const Routes = () => {
-  const dispatch = useDispatch();
   const { navigation, game } = useSelector((state: ApplicationState) => state);
-
-  const setMockState = () => {
-    dispatch(setScoreCards(mockPlayers, 3));
-    dispatch(changeRoute("main-game"));
-  };
 
   return (
     <div className="App">

@@ -22,7 +22,7 @@ const GamesOverview = () => {
       <Grid container direction="column" alignItems="center" spacing={16}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
-            <img src={yoga} width={80} height={80} />
+            <img src={yoga} width={80} height={80} alt="yoga" />
           </Typography>
         </Grid>
 

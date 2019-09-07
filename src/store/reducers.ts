@@ -1,5 +1,5 @@
 import { combineReducers } from "redux";
-import { gameReducer as game } from "./actions/game/gameReducer";
+import { gameReducer as game } from "./actions/gameActions";
 import {
   navigationReducer as navigation,
   NavigationState
@@ -7,8 +7,8 @@ import {
 import {
   playerSetupReducer as playerSetup,
   PlayerSetupState
-} from "./actions/playerSetup/playerSetupReducer";
-import { gamesHistoryReducer as gamesHistory } from "./actions/gamesHistory";
+} from "./actions/playerSetupActions";
+import { gamesHistoryReducer as gamesHistory } from "./actions/gamesHistoryActions";
 import { IGame } from "./models/Game";
 
 export interface ApplicationState {

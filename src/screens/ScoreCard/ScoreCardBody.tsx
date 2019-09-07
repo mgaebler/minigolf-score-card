@@ -23,7 +23,7 @@ import { grey, green } from "@material-ui/core/colors";
 import {
   GameContext,
   updateScoreCardEntries
-} from "../../store/actions/game/gameActions";
+} from "../../store/actions/gameActions";
 
 const ScoreCardBody = ({
   scoreCard,
@@ -38,15 +38,15 @@ const ScoreCardBody = ({
   const handleInput = (data: ScoreCardEntry, inputValue: string) =>
     dispatch &&
     dispatch(
-      updateScoreCardEntries(
-        scoreCard.id,
-        updateEntry(entries, {
+      updateScoreCardEntries({
+        id: scoreCard.id,
+        entries: updateEntry(entries, {
           id: data.id,
           name: data.name,
           par: data.par,
           score: Number(inputValue)
         })
-      )
+      })
     );
 
   const handleAcceptClick = (entry: ScoreCardEntry) => {
