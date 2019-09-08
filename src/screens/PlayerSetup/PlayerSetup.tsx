@@ -2,7 +2,6 @@ import React from "react";
 import { Button, Typography, Grid, TextField } from "@material-ui/core";
 
 import FaceIcon from "@material-ui/icons/Face";
-import GolfCourseIcon from "@material-ui/icons/GolfCourse";
 import MenuLayout from "../../layouts/MenuLayout";
 import { grey } from "@material-ui/core/colors";
 import { changeRoute } from "../../store/actions/navigationActions";
@@ -19,6 +18,8 @@ import { setScoreCards } from "../../store/actions/gameActions";
 import { Game } from "../Game/Game";
 
 import clipboard from "../../assets/icons/svg/009-clipboard.svg";
+import golfHole from "../../assets/icons/svg/006-golf-hole.svg";
+
 import { HoleMenu } from "./HoleMenu";
 
 const PlayerSetup = () => {
@@ -87,9 +88,9 @@ const PlayerSetup = () => {
           <Typography variant="h5" align="center">
             How many holes <br /> would you like to play?
           </Typography>
-          <Grid container spacing={8} alignItems="flex-end" justify="center">
+          <Grid container spacing={8} alignItems="center" justify="center">
             <Grid item>
-              <GolfCourseIcon />
+              <img src={golfHole} width={32} height={32} alt="golf hole" />
             </Grid>
             <Grid item>
               <HoleMenu

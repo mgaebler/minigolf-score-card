@@ -24,7 +24,9 @@ const StartScreen = () => {
         </Grid>
 
         <Grid item>
-          <Typography variant="h4">Minigolf Scorecard</Typography>
+          <Typography variant="h4" align="center">
+            Minigolf Scorecard
+          </Typography>
         </Grid>
 
         <Grid item style={{ width: "100%" }}>

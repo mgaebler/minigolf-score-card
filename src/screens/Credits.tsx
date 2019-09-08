@@ -35,12 +35,20 @@ const Credits = () => {
           }}
         >
           <Typography variant="h5">Programming and Concept</Typography>
-          <Typography>Marian Gaebler, Verena Töpper</Typography>
+          <Typography>
+            <a href="https://twitter.com/ntzknecht">Marian Gaebler</a>, Verena
+            Töpper
+          </Typography>
           <br />
           <Typography variant="h5">Icons made by</Typography>
           <Typography>
             <a href="https://www.freepik.com/home">Freepik</a> from{" "}
             <a href="http://www.flaticon.com">www.flaticon.com</a>
+          </Typography>
+          <br />
+          <Typography variant="h5">Images by</Typography>
+          <Typography>
+            <a href="http://www.freepik.com">Bedneyimages / Freepik</a>
           </Typography>
         </Grid>
 
