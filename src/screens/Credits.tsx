@@ -35,7 +35,7 @@ const Credits = () => {
         >
           <Typography variant="h5">Programming and Concept</Typography>
           <Typography>
-            <a href="https://twitter.com/ntzknecht">Marian Gaebler</a>, Verena
+            <a href="https://mgaebler.me">Marian Gaebler</a>, Verena
             Topper
           </Typography>
           <br />
