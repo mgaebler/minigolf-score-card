@@ -1,12 +1,3 @@
-import React, { useContext } from "react";
-
-import {
-  ScoreCard,
-  getTotalScore,
-  updateEntries as updateEntry
-} from "../../store/models/ScoreCard";
-import { ScoreCardEntry } from "../../store/models/ScoreCardEntry";
-
 import {
   Table,
   TableHead,
@@ -16,27 +7,31 @@ import {
   TableRow,
   Button,
   Grid,
-  Input
-} from "@material-ui/core";
-import CheckIcon from "@material-ui/icons/CheckCircle";
-import { grey, green } from "@material-ui/core/colors";
+  Input,
+} from "@mui/material";
+import CheckIcon from "@mui/icons-material/CheckCircle";
+import { grey, green } from "@mui/material/colors";
+import { useDispatch } from "react-redux";
+
 import {
-  GameContext,
-  updateScoreCardEntries
-} from "../../store/actions/gameActions";
+  type ScoreCard,
+  getTotalScore,
+  updateEntries as updateEntry,
+} from "../../store/models/ScoreCard";
+import type { ScoreCardEntry } from "../../store/models/ScoreCardEntry";
+import { updateScoreCardEntries } from "../../store/actions/gameActions";
 
 const ScoreCardBody = ({
   scoreCard,
-  active
+  active,
 }: {
   scoreCard: ScoreCard;
   active: boolean;
 }) => {
   const { entries } = scoreCard;
-  const dispatch = useContext(GameContext);
+  const dispatch = useDispatch();
 
   const handleInput = (data: ScoreCardEntry, inputValue: string) =>
-    dispatch &&
     dispatch(
       updateScoreCardEntries({
         id: scoreCard.id,
@@ -44,9 +39,9 @@ const ScoreCardBody = ({
           id: data.id,
           name: data.name,
           par: data.par,
-          score: Number(inputValue)
-        })
-      })
+          score: Number(inputValue),
+        }),
+      }),
     );
 
   const handleAcceptClick = (entry: ScoreCardEntry) => {
@@ -56,7 +51,6 @@ const ScoreCardBody = ({
   };
 
   const entryIsValid = (entry: ScoreCardEntry): boolean => {
-    // follow the base rules of mini-golf score must be between 1 and 7
     return Boolean(entry.score && entry.score <= 7 && entry.score > 0);
   };
 
@@ -70,21 +64,19 @@ const ScoreCardBody = ({
   setTimeout(() => active && focusNextEntry(), 300);
 
   return (
-    <Table padding="dense">
+    <Table size="small">
       <TableHead>
         <TableRow>
           <TableCell>Hole {active && "active"}</TableCell>
-          {/* <TableCell>Par</TableCell> */}
           <TableCell colSpan={2}>Score</TableCell>
         </TableRow>
       </TableHead>
       <TableBody style={{ overflowY: "auto" }}>
-        {entries.map((entry, key) => (
-          <TableRow hover={true} key={entry.id}>
+        {entries.map((entry) => (
+          <TableRow hover key={entry.id}>
             <TableCell align="left" component="th" scope="row">
               {entry.name}
             </TableCell>
-            {/* <TableCell>{entry.par}</TableCell> */}
             <TableCell>
               <Grid container direction="row">
                 <Grid item>
@@ -101,7 +93,7 @@ const ScoreCardBody = ({
               <Button onClick={() => handleAcceptClick(entry)}>
                 <CheckIcon
                   style={{
-                    color: entryIsValid(entry) ? green[500] : grey[500]
+                    color: entryIsValid(entry) ? green[500] : grey[500],
                   }}
                 />
               </Button>

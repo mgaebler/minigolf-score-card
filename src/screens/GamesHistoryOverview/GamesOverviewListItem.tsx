@@ -1,25 +1,21 @@
-import React from "react";
-import { Grid, Typography, Divider } from "@material-ui/core";
-import { IGame } from "../../store/models/Game";
-import FaceIcon from "@material-ui/icons/Face";
-import moment from "moment";
+import { Grid, Typography, Divider } from "@mui/material";
+import type { IGame } from "../../store/models/Game";
+import FaceIcon from "@mui/icons-material/Face";
+import { format } from "date-fns";
 
 export default function GamesOverviewListItem({ game }: { game: IGame }) {
-  const startDate = moment(game.startDate).format("LLL");
+  const startDate = game.startDate
+    ? format(new Date(game.startDate), "PPp")
+    : "";
   return (
     <div style={{ marginBottom: 8 }}>
       <Typography>{startDate}</Typography>
       <Divider />
-      <Grid container spacing={8} justify="center">
+      <Grid container spacing={1} justifyContent="center">
         {game.scoreCards.map((card) => (
           <Grid item key={card.id}>
-            <FaceIcon
-              // show the face icon colored if a name is given
-              style={{ color: card.player.color }}
-            />
-            <Typography>{`${card.player.name} (${
-              card.totalScore
-            })`}</Typography>
+            <FaceIcon style={{ color: card.player.color }} />
+            <Typography>{`${card.player.name} (${card.totalScore})`}</Typography>
           </Grid>
         ))}
       </Grid>

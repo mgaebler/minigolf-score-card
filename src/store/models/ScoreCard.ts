@@ -1,11 +1,10 @@
 import { Player } from "./Player";
 import { ScoreCardEntry } from "./ScoreCardEntry";
-import uuid from "uuid/v4";
 
 export const generateDefaultEntries = (entryNum = 2) => {
   const genNumbers = [...Array(entryNum).keys()];
   return genNumbers.map(
-    (num) => new ScoreCardEntry(uuid(), `#${num + 1}`, 0, 0)
+    (num) => new ScoreCardEntry(crypto.randomUUID(), `#${num + 1}`, 0, 0),
   );
 };
 
@@ -17,10 +16,10 @@ export const getTotalScore = (entries: ScoreCardEntry[]): number => {
 
 export const updateEntries = (
   entries: ScoreCardEntry[],
-  updateData: ScoreCardEntry
+  updateData: ScoreCardEntry,
 ): ScoreCardEntry[] => {
   return entries.map((entry) =>
-    updateData.id === entry.id ? updateData : entry
+    updateData.id === entry.id ? updateData : entry,
   );
 };
 

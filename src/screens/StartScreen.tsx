@@ -1,5 +1,4 @@
-import React from "react";
-import { Button, Typography, Grid } from "@material-ui/core";
+import { Button, Typography, Grid } from "@mui/material";
 
 import MenuLayout from "../layouts/MenuLayout";
 
@@ -15,7 +14,7 @@ const StartScreen = () => {
   const dispatch = useDispatch();
   return (
     <MenuLayout>
-      <Grid container direction="column" alignItems="center" spacing={16}>
+      <Grid container direction="column" alignItems="center" spacing={2}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
             <img src={golfHole} width={64} height={64} alt="golf hole" />
@@ -35,7 +34,7 @@ const StartScreen = () => {
             size="large"
             variant="contained"
             color="primary"
-            onClick={() => dispatch && dispatch(changeRoute(PlayerSetup.route))}
+            onClick={() => dispatch(changeRoute(PlayerSetup.route))}
           >
             New Game
           </Button>
@@ -46,9 +45,7 @@ const StartScreen = () => {
             style={{ width: "100%" }}
             size="large"
             color="primary"
-            onClick={() =>
-              dispatch && dispatch(changeRoute(GamesOverview.route))
-            }
+            onClick={() => dispatch(changeRoute(GamesOverview.route))}
           >
             Games History
           </Button>
@@ -58,7 +55,7 @@ const StartScreen = () => {
             style={{ width: "100%" }}
             size="large"
             color="primary"
-            onClick={() => dispatch && dispatch(changeRoute(Credits.route))}
+            onClick={() => dispatch(changeRoute(Credits.route))}
           >
             Credits
           </Button>

@@ -1,7 +1,6 @@
-import React from "react";
-import FaceIcon from "@material-ui/icons/Face";
-import { CardHeader } from "@material-ui/core";
-import { ScoreCard } from "../../store/models/ScoreCard";
+import FaceIcon from "@mui/icons-material/Face";
+import { CardHeader } from "@mui/material";
+import type { ScoreCard } from "../../store/models/ScoreCard";
 
 export const ScoreCardHeader = ({ scoreCard }: { scoreCard: ScoreCard }) => (
   <CardHeader

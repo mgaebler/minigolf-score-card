@@ -1,26 +1,26 @@
-import { combineReducers } from "redux";
+import { combineReducers } from "@reduxjs/toolkit";
 import { gameReducer as game } from "./actions/gameActions";
 import {
   navigationReducer as navigation,
-  NavigationState
+  type NavigationState,
 } from "./actions/navigationActions";
 import {
   playerSetupReducer as playerSetup,
-  PlayerSetupState
+  type PlayerSetupState,
 } from "./actions/playerSetupActions";
 import { gamesHistoryReducer as gamesHistory } from "./actions/gamesHistoryActions";
-import { IGame } from "./models/Game";
+import type { IGame } from "./models/Game";
 
 export interface ApplicationState {
-  game?: IGame;
-  navigation?: NavigationState;
+  game: IGame;
+  navigation: NavigationState;
   playerSetup: PlayerSetupState;
-  gamesHistory?: IGame[];
+  gamesHistory: IGame[];
 }
 
 export default combineReducers({
   game,
   navigation,
   playerSetup,
-  gamesHistory
+  gamesHistory,
 });

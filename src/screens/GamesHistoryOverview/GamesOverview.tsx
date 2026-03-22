@@ -1,13 +1,12 @@
-import React from "react";
-import { Button, Typography, Grid } from "@material-ui/core";
+import { Button, Typography, Grid } from "@mui/material";
 
 import MenuLayout from "../../layouts/MenuLayout";
-import { IGame } from "../../store/models/Game";
+import type { IGame } from "../../store/models/Game";
 import { changeRoute } from "../../store/actions/navigationActions";
 import { StartScreen } from "../StartScreen";
 import GamesOverviewListItem from "./GamesOverviewListItem";
 import { useDispatch, useSelector } from "react-redux";
-import { ApplicationState } from "../../store/reducers";
+import type { ApplicationState } from "../../store/reducers";
 
 import yoga from "../../assets/icons/svg/002-yoga.svg";
 
@@ -19,7 +18,7 @@ const GamesOverview = () => {
 
   return (
     <MenuLayout>
-      <Grid container direction="column" alignItems="center" spacing={16}>
+      <Grid container direction="column" alignItems="center" spacing={2}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
             <img src={yoga} width={80} height={80} alt="yoga" />

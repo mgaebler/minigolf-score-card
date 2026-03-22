@@ -1,15 +1,18 @@
 import React from "react";
-import { makeStyles } from "@material-ui/styles";
+import Box from "@mui/material/Box";
 
-const useStyles = makeStyles((theme) => ({
-  fixedBottom: {
-    position: "fixed",
-    bottom: theme.spacing.unit * 4,
-    right: theme.spacing.unit * 4
-  }
-}));
-
-export const FixedBottomContainer: React.FunctionComponent = ({ children }) => {
-  const classes = useStyles();
-  return <div className={classes.fixedBottom}>{children}</div>;
+export const FixedBottomContainer: React.FC<{
+  children?: React.ReactNode;
+}> = ({ children }) => {
+  return (
+    <Box
+      sx={{
+        position: "fixed",
+        bottom: (t) => t.spacing(4),
+        right: (t) => t.spacing(4),
+      }}
+    >
+      {children}
+    </Box>
+  );
 };

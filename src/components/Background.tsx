@@ -13,7 +13,7 @@ export const Background = ({ children }: { children: any }) => {
         background: `url(${bg3})`,
         backgroundRepeat: "no-repeat",
         backgroundSize: "cover",
-        backgroundPosition: "center"
+        backgroundPosition: "center",
       }}
     >
       {children}

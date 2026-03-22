@@ -1,22 +1,16 @@
 import React from "react";
-import Menu from "@material-ui/core/Menu";
-import MenuItem from "@material-ui/core/MenuItem";
-import { Fab } from "@material-ui/core";
-import MoreVertIcon from "@material-ui/icons/MoreVert";
-import { makeStyles } from "@material-ui/styles";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import Fab from "@mui/material/Fab";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { useDispatch } from "react-redux";
 import { changeRoute } from "../../store/actions/navigationActions";
 import { StartScreen } from "../StartScreen";
-import clsx from "clsx";
 
-const useStyles = makeStyles((theme) => ({
-  menuContainer: { display: "inline-block" }
-}));
-
-export function GameMenu(props: any) {
+export function GameMenu(props: { className?: string }) {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const styles = useStyles();
   const dispatch = useDispatch();
+
   function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
     setAnchorEl(event.currentTarget);
   }
@@ -31,7 +25,7 @@ export function GameMenu(props: any) {
   }
 
   return (
-    <div className={clsx(styles.menuContainer, props.className)}>
+    <span className={props.className} style={{ display: "inline-block" }}>
       <Fab
         aria-controls="simple-menu"
         aria-haspopup="true"
@@ -45,18 +39,11 @@ export function GameMenu(props: any) {
         keepMounted
         open={Boolean(anchorEl)}
         onClose={handleClose}
-        getContentAnchorEl={null}
-        anchorOrigin={{
-          vertical: "top",
-          horizontal: "center"
-        }}
-        transformOrigin={{
-          vertical: "bottom",
-          horizontal: "center"
-        }}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+        transformOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <MenuItem onClick={leaveGame}>Leave current game</MenuItem>
       </Menu>
-    </div>
+    </span>
   );
 }

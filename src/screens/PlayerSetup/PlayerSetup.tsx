@@ -1,19 +1,18 @@
-import React from "react";
-import { Button, Typography, Grid, TextField } from "@material-ui/core";
+import { Button, Typography, Grid, TextField } from "@mui/material";
 
-import FaceIcon from "@material-ui/icons/Face";
+import FaceIcon from "@mui/icons-material/Face";
 import MenuLayout from "../../layouts/MenuLayout";
-import { grey } from "@material-ui/core/colors";
+import { grey } from "@mui/material/colors";
 import { changeRoute } from "../../store/actions/navigationActions";
 import { StartScreen } from "../StartScreen";
 import {
   setHolesToPlay,
   updatePlayerSlot,
-  PlayerSlot
+  type PlayerSlot,
+  type PlayerSetupState,
 } from "../../store/actions/playerSetupActions";
-import { PlayerSetupState } from "../../store/actions/playerSetupActions";
 import { useDispatch, useSelector } from "react-redux";
-import { ApplicationState } from "../../store/reducers";
+import type { ApplicationState } from "../../store/reducers";
 import { setScoreCards } from "../../store/actions/gameActions";
 import { Game } from "../Game/Game";
 
@@ -33,19 +32,19 @@ const PlayerSetup = () => {
   const navigateToMenu = () => dispatch(changeRoute(StartScreen.route));
 
   const { playerSlots, holesToPlay } = useSelector(
-    (state: ApplicationState): PlayerSetupState => state.playerSetup
+    (state: ApplicationState): PlayerSetupState => state.playerSetup,
   );
 
   const handlePlayerSlotOnChange = (id: number, name: string) =>
     dispatch(updatePlayerSlot({ id, name }));
 
   const formIsValid: boolean = Boolean(
-    playerSlots.find((slot) => slot.name.length > 0)
+    playerSlots.find((slot) => slot.name.length > 0),
   );
 
   return (
     <MenuLayout>
-      <Grid container direction="column" alignItems="center" spacing={16}>
+      <Grid container direction="column" alignItems="center" spacing={2}>
         <Grid item>
           <Typography variant="h2">
             <img src={clipboard} width={64} height={64} alt="clipboard" />
@@ -60,13 +59,12 @@ const PlayerSetup = () => {
             <Grid
               key={`slot-${key}`}
               container
-              spacing={8}
+              spacing={1}
               alignItems="flex-end"
-              justify="center"
+              justifyContent="center"
             >
               <Grid item>
                 <FaceIcon
-                  // show the face icon colored if a name is given
                   style={{ color: slot.name ? slot.color : grey[500] }}
                 />
               </Grid>
@@ -75,6 +73,7 @@ const PlayerSetup = () => {
                   className="player-input"
                   label={`Player ${key + 1}`}
                   value={slot.name}
+                  variant="standard"
                   onChange={(e) =>
                     handlePlayerSlotOnChange(key, e.target.value.trim())
                   }
@@ -88,7 +87,12 @@ const PlayerSetup = () => {
           <Typography variant="h5" align="center">
             How many holes <br /> would you like to play?
           </Typography>
-          <Grid container spacing={8} alignItems="center" justify="center">
+          <Grid
+            container
+            spacing={1}
+            alignItems="center"
+            justifyContent="center"
+          >
             <Grid item>
               <img src={golfHole} width={32} height={32} alt="golf hole" />
             </Grid>
@@ -109,7 +113,10 @@ const PlayerSetup = () => {
             variant="contained"
             color="primary"
             onClick={() =>
-              onFinish(playerSlots.filter((slot) => slot.name), holesToPlay)
+              onFinish(
+                playerSlots.filter((slot) => slot.name),
+                holesToPlay,
+              )
             }
           >
             Start game

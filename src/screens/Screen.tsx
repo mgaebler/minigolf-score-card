@@ -1,18 +1,17 @@
 import React from "react";
-import { Fade, Theme } from "@material-ui/core";
-import { useTheme } from "@material-ui/styles";
+import Fade from "@mui/material/Fade";
+import { useTheme } from "@mui/material/styles";
 
 interface Props {
-  children: React.ReactNode[] | React.ReactNode;
+  children: React.ReactNode;
   active: boolean;
 }
 
-export const Screen = (props: Props) => {
-  const { children, active } = props;
-  const theme = useTheme<Theme>();
+export const Screen = ({ children, active }: Props) => {
+  const theme = useTheme();
   const transitionDuration = {
     enter: theme.transitions.duration.enteringScreen,
-    exit: theme.transitions.duration.leavingScreen
+    exit: theme.transitions.duration.leavingScreen,
   };
   return (
     <Fade timeout={transitionDuration} in={active}>

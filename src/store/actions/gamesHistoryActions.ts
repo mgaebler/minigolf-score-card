@@ -1,16 +1,15 @@
-import { IGame } from "../models/Game";
-import {
-  createStandardAction,
-  createReducer,
-  ActionType
-} from "typesafe-actions";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { IGame } from "../models/Game";
 
-export const addGameToHistory = createStandardAction(
-  "games-history/ADD_GAME_TO_HISTORY"
-)<IGame>();
+const gamesHistorySlice = createSlice({
+  name: "gamesHistory",
+  initialState: [] as IGame[],
+  reducers: {
+    addGameToHistory(state, action: PayloadAction<IGame>) {
+      state.push(action.payload);
+    },
+  },
+});
 
-type GameHistoryActionType = ActionType<typeof addGameToHistory>;
-
-// prettier-ignore
-export const gamesHistoryReducer = createReducer<IGame[], GameHistoryActionType>([])
-  .handleAction(addGameToHistory, (state, action) => ([...state, action.payload]))
+export const { addGameToHistory } = gamesHistorySlice.actions;
+export const gamesHistoryReducer = gamesHistorySlice.reducer;

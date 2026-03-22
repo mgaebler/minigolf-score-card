@@ -1,7 +1,6 @@
 import React from "react";
-
-import Menu from "@material-ui/core/Menu";
-import { Button } from "@material-ui/core";
+import Menu from "@mui/material/Menu";
+import Button from "@mui/material/Button";
 
 interface ScoreMenuInterface {
   value: number;
@@ -30,30 +29,28 @@ export const ScoreMenu = ({ value, onChange }: ScoreMenuInterface) => {
         keepMounted
         open={Boolean(anchorEl)}
         onClose={handleClose}
-        getContentAnchorEl={null}
         anchorOrigin={{
           vertical: "center",
-          horizontal: "center"
+          horizontal: "center",
         }}
         transformOrigin={{
           vertical: "center",
-          horizontal: "center"
+          horizontal: "center",
         }}
       >
-        {[1, 2, 3, 4, 5, 6, 7, 0].map((value) => {
-          const isDeleteField = (value: number) => value === 0;
+        {[1, 2, 3, 4, 5, 6, 7, 0].map((val) => {
+          const isDeleteField = (v: number) => v === 0;
           return (
-            <span key={value}>
+            <span key={val}>
               <Button
                 onClick={() => {
-                  isDeleteField(value) ? onChange(value) : onChange(value);
+                  onChange(val);
                   handleClose();
                 }}
-                key={value}
               >
-                {isDeleteField(value) ? "x" : value}
+                {isDeleteField(val) ? "x" : val}
               </Button>
-              {value === 4 && <br />}
+              {val === 4 && <br />}
             </span>
           );
         })}

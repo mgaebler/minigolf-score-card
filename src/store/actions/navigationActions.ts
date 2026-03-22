@@ -1,27 +1,22 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+
 export interface NavigationState {
   route: string;
 }
 
-export const initialNavigationState = { route: "start-screen" };
+export const initialNavigationState: NavigationState = {
+  route: "start-screen",
+};
 
-const CHANGE_ROUTE = "navigation/CHANGE_ROUTE";
-interface NavigationAction {
-  type: typeof CHANGE_ROUTE;
-  payload: { route: string };
-}
-export const changeRoute = (route: string): NavigationAction => ({
-  type: CHANGE_ROUTE,
-  payload: { route }
+const navigationSlice = createSlice({
+  name: "navigation",
+  initialState: initialNavigationState,
+  reducers: {
+    changeRoute(state, action: PayloadAction<string>) {
+      state.route = action.payload;
+    },
+  },
 });
 
-export function navigationReducer(
-  state = initialNavigationState,
-  action: NavigationAction
-): NavigationState {
-  switch (action.type) {
-    case CHANGE_ROUTE:
-      return { ...state, route: action.payload.route };
-    default:
-      return state;
-  }
-}
+export const { changeRoute } = navigationSlice.actions;
+export const navigationReducer = navigationSlice.reducer;

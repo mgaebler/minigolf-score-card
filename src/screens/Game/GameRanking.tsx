@@ -1,9 +1,8 @@
-import React from "react";
-import { Button, Typography, Grid } from "@material-ui/core";
+import { Button, Typography, Grid } from "@mui/material";
 
-import FaceIcon from "@material-ui/icons/Face";
+import FaceIcon from "@mui/icons-material/Face";
 import MenuLayout from "../../layouts/MenuLayout";
-import { IGame } from "../../store/models/Game";
+import type { IGame } from "../../store/models/Game";
 import { changeRoute } from "../../store/actions/navigationActions";
 import { StartScreen } from "../StartScreen";
 import { useDispatch } from "react-redux";
@@ -13,13 +12,13 @@ import trophy from "../../assets/icons/svg/003-trophy.svg";
 const GameRanking = ({ game }: { game: IGame }) => {
   const { scoreCards } = game;
   const dispatch = useDispatch();
-  const rankedScoreCards = scoreCards.sort(
-    (cardA, cardB) => cardA.totalScore - cardB.totalScore
+  const rankedScoreCards = [...scoreCards].sort(
+    (cardA, cardB) => cardA.totalScore - cardB.totalScore,
   );
 
   return (
     <MenuLayout>
-      <Grid container direction="column" alignItems="center" spacing={16}>
+      <Grid container direction="column" alignItems="center" spacing={2}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
             <img src={trophy} width={80} height={80} alt="trophy" />
@@ -32,7 +31,7 @@ const GameRanking = ({ game }: { game: IGame }) => {
 
         <Grid item>
           {rankedScoreCards.map((card, key) => (
-            <Grid key={card.id} container spacing={8} alignItems="center">
+            <Grid key={card.id} container spacing={1} alignItems="center">
               <Grid item>
                 <Typography>
                   {key + 1}
@@ -40,10 +39,7 @@ const GameRanking = ({ game }: { game: IGame }) => {
                 </Typography>
               </Grid>
               <Grid item>
-                <FaceIcon
-                  // show the face icon colored if a name is given
-                  style={{ color: card.player.color }}
-                />
+                <FaceIcon style={{ color: card.player.color }} />
               </Grid>
               <Grid item>
                 <Typography>
@@ -60,7 +56,7 @@ const GameRanking = ({ game }: { game: IGame }) => {
             size="large"
             variant="contained"
             color="primary"
-            onClick={() => dispatch && dispatch(changeRoute(StartScreen.route))}
+            onClick={() => dispatch(changeRoute(StartScreen.route))}
           >
             Back to menu
           </Button>

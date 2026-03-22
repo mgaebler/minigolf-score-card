@@ -1,5 +1,4 @@
-import React from "react";
-import { Button, Typography, Grid } from "@material-ui/core";
+import { Button, Typography, Grid } from "@mui/material";
 
 import MenuLayout from "../layouts/MenuLayout";
 import { changeRoute } from "../store/actions/navigationActions";
@@ -14,7 +13,7 @@ const Credits = () => {
 
   return (
     <MenuLayout>
-      <Grid container direction="column" alignItems="center" spacing={16}>
+      <Grid container direction="column" alignItems="center" spacing={2}>
         <Grid item>
           <Typography variant="h1" style={{ paddingTop: 24 }}>
             <img src={medal} width={80} height={80} alt="medal" />
@@ -31,13 +30,13 @@ const Credits = () => {
             width: "100%",
             height: "50vh",
             overflowY: "auto",
-            textAlign: "center"
+            textAlign: "center",
           }}
         >
           <Typography variant="h5">Programming and Concept</Typography>
           <Typography>
             <a href="https://twitter.com/ntzknecht">Marian Gaebler</a>, Verena
-            Töpper
+            Topper
           </Typography>
           <br />
           <Typography variant="h5">Icons made by</Typography>

@@ -1,50 +1,45 @@
-import "./boostrap";
-import React from "react";
+import "@fontsource/roboto";
 import { Provider } from "react-redux";
 
 import "./App.css";
-import CssBaseline from "@material-ui/core/CssBaseline";
-import { MuiThemeProvider, createMuiTheme } from "@material-ui/core/styles";
-import configureStore from "./store/configureStore";
+import CssBaseline from "@mui/material/CssBaseline";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import createAppStore from "./store/configureStore";
 import { loadState, saveState } from "./store/localstorage";
-
 import { initialPlayerSetupState } from "./store/actions/playerSetupActions";
+import { initialNavigationState } from "./store/actions/navigationActions";
+import { initialGameState } from "./store/actions/gameActions";
 import { Routes } from "./Routes";
-import throttle from "lodash.throttle";
 
-const theme = createMuiTheme({
-  typography: {
-    useNextVariants: true
-  }
-});
+const theme = createTheme();
 
 const persistedState = loadState();
-const initialState = { playerSetup: initialPlayerSetupState };
-const store = configureStore({ ...initialState, ...persistedState });
+const initialState = {
+  playerSetup: initialPlayerSetupState,
+  navigation: initialNavigationState,
+  game: initialGameState,
+  gamesHistory: [] as any[],
+};
+const store = createAppStore({ ...initialState, ...persistedState });
 
-// persist on every store change but limit writes to 1 per second
-store.subscribe(
-  throttle(() => {
-    const state = store.getState();
-    const { navigation, game, playerSetup, gamesHistory } = state;
-
-    saveState({
-      ...initialState,
-      navigation,
-      game,
-      playerSetup,
-      gamesHistory
-    });
-  }, 1000)
-);
+let saveScheduled = false;
+store.subscribe(() => {
+  if (!saveScheduled) {
+    saveScheduled = true;
+    setTimeout(() => {
+      saveScheduled = false;
+      saveState(store.getState());
+    }, 1000);
+  }
+});
 
 const App: React.FC = () => {
   return (
     <Provider store={store}>
-      <MuiThemeProvider theme={theme}>
+      <ThemeProvider theme={theme}>
         <CssBaseline />
         <Routes />
-      </MuiThemeProvider>
+      </ThemeProvider>
     </Provider>
   );
 };

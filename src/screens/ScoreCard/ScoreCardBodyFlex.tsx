@@ -1,88 +1,86 @@
-import React from "react";
+import { Button, Grid } from "@mui/material";
+import type { GridProps } from "@mui/material/Grid";
+import CheckIcon from "@mui/icons-material/CheckCircle";
+import { grey, green } from "@mui/material/colors";
+import { styled } from "@mui/material/styles";
+import { useDispatch } from "react-redux";
 
 import {
-  ScoreCard,
+  type ScoreCard,
   getTotalScore,
-  updateEntries as updateEntry
+  updateEntries as updateEntry,
 } from "../../store/models/ScoreCard";
-import { ScoreCardEntry } from "../../store/models/ScoreCardEntry";
-
-import { Button, Grid } from "@material-ui/core";
-import CheckIcon from "@material-ui/icons/CheckCircle";
-import { grey, green } from "@material-ui/core/colors";
+import type { ScoreCardEntry } from "../../store/models/ScoreCardEntry";
 import { updateScoreCardEntries } from "../../store/actions/gameActions";
-import { makeStyles } from "@material-ui/styles";
-import { GridProps } from "@material-ui/core/Grid";
-import { useDispatch } from "react-redux";
 import { ScoreMenu } from "./ScoreMenu";
 
-const useStyles = makeStyles((theme) => ({
-  table: {
-    display: "flex",
-    flexDirection: "column",
-    width: "100vw",
-    height: "80vh"
-  },
-  tableHead: {
-    flexBasis: 40,
-    borderBottom: `thin solid ${grey[500]}`,
-    marginTop: theme.spacing.unit * 2
-  },
-  tableBody: { flexBasis: "fit-content", overflowY: "scroll" },
-  tableFooter: {
-    flexBasis: 60,
-    borderTop: `thin solid ${grey[500]}`,
-    paddingTop: theme.spacing.unit * 2
-  },
-  tableRow: {
-    borderBottom: `thin solid ${grey[200]}`,
-    alignItems: "center"
-  },
-  item: {
-    marginLeft: theme.spacing.unit * 2,
-    marginRight: theme.spacing.unit * 2
-  },
-  scoreCol: { textAlign: "center" },
-  colorValid: { color: green[500] },
-  colorNeutral: { color: grey[500] }
+const Table = styled("div")({
+  display: "flex",
+  flexDirection: "column",
+  width: "100vw",
+  height: "80vh",
+});
+
+const TableHead = styled("div")(({ theme }) => ({
+  flexBasis: 40,
+  borderBottom: `thin solid ${grey[500]}`,
+  marginTop: theme.spacing(2),
+}));
+
+const TableBody = styled("div")({
+  flexBasis: "fit-content",
+  overflowY: "scroll",
+});
+
+const TableFooter = styled("div")(({ theme }) => ({
+  flexBasis: 60,
+  borderTop: `thin solid ${grey[500]}`,
+  paddingTop: theme.spacing(2),
+}));
+
+const TableRow = styled(Grid)({
+  borderBottom: `thin solid ${grey[200]}`,
+  alignItems: "center",
+});
+
+const Item = styled("div")(({ theme }) => ({
+  marginLeft: theme.spacing(2),
+  marginRight: theme.spacing(2),
 }));
 
 const GridItem = ({
   children,
   ...rest
 }: React.PropsWithChildren<GridProps>) => {
-  const styles = useStyles();
   return (
     <Grid item xs={4} {...rest}>
-      <div className={styles.item}>{children}</div>
+      <Item>{children}</Item>
     </Grid>
   );
 };
 
 const ScoreCardBody = ({
   scoreCard,
-  active
+  active,
 }: {
   scoreCard: ScoreCard;
   active: boolean;
 }) => {
   const { entries } = scoreCard;
   const dispatch = useDispatch();
-  const styles = useStyles();
 
   const handleInput = (data: ScoreCardEntry, inputValue: string) => {
-    dispatch &&
-      dispatch(
-        updateScoreCardEntries({
-          id: scoreCard.id,
-          entries: updateEntry(entries, {
-            id: data.id,
-            name: data.name,
-            par: data.par,
-            score: Number(inputValue)
-          })
-        })
-      );
+    dispatch(
+      updateScoreCardEntries({
+        id: scoreCard.id,
+        entries: updateEntry(entries, {
+          id: data.id,
+          name: data.name,
+          par: data.par,
+          score: Number(inputValue),
+        }),
+      }),
+    );
   };
 
   const handleAcceptClick = (entry: ScoreCardEntry) => {
@@ -92,7 +90,6 @@ const ScoreCardBody = ({
   };
 
   const entryIsValid = (entry: ScoreCardEntry): boolean => {
-    // follow the base rules of mini-golf score must be between 1 and 7
     return Boolean(entry.score && entry.score <= 7 && entry.score > 0);
   };
 
@@ -110,64 +107,50 @@ const ScoreCardBody = ({
   setTimeout(() => active && focusNextEntry(), 300);
 
   return (
-    <div className={styles.table}>
-      {/* head row */}
-      <div className={styles.tableHead}>
+    <Table>
+      <TableHead>
         <Grid container>
           <GridItem xs={holeColWidth}>Hole</GridItem>
-          <GridItem xs={scoreColWidth} className={styles.scoreCol}>
+          <GridItem xs={scoreColWidth} sx={{ textAlign: "center" }}>
             Score
           </GridItem>
         </Grid>
-      </div>
-      {/* body row */}
+      </TableHead>
 
-      <div className={styles.tableBody}>
-        {entries.map((entry, key) => (
-          <Grid container key={entry.id} className={styles.tableRow}>
-            {/* hole */}
+      <TableBody>
+        {entries.map((entry) => (
+          <TableRow container key={entry.id}>
             <GridItem xs={holeColWidth}>{entry.name}</GridItem>
 
-            {/* score entry */}
-            <GridItem xs={scoreColWidth} className={styles.scoreCol}>
-              {/* <Input
-                id={entry.id}
-                type="number"
-                value={entry.score || ""}
-                onChange={(e) => handleInput(entry, e.target.value)}
-              /> */}
+            <GridItem xs={scoreColWidth} sx={{ textAlign: "center" }}>
               <ScoreMenu
                 value={Number(entry.score) || 0}
                 onChange={(value) => handleInput(entry, value.toString())}
               />
             </GridItem>
 
-            {/* entry valid indicator */}
             <GridItem xs={validColWidth}>
               <Button onClick={() => handleAcceptClick(entry)}>
                 <CheckIcon
-                  className={
-                    entryIsValid(entry)
-                      ? styles.colorValid
-                      : styles.colorNeutral
-                  }
+                  sx={{
+                    color: entryIsValid(entry) ? green[500] : grey[500],
+                  }}
                 />
               </Button>
             </GridItem>
-          </Grid>
+          </TableRow>
         ))}
-      </div>
+      </TableBody>
 
-      <div className={styles.tableFooter}>
-        {/* footer row */}
+      <TableFooter>
         <Grid container>
           <GridItem xs={holeColWidth}>Total:</GridItem>
-          <GridItem xs={scoreColWidth} className={styles.scoreCol}>
+          <GridItem xs={scoreColWidth} sx={{ textAlign: "center" }}>
             {getTotalScore(entries)}
           </GridItem>
         </Grid>
-      </div>
-    </div>
+      </TableFooter>
+    </Table>
   );
 };
 
