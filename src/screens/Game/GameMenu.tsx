@@ -1,7 +1,7 @@
 import React from "react";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import Fab from "@mui/material/Fab";
+import IconButton from "@mui/material/IconButton";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { useDispatch } from "react-redux";
 import { changeRoute } from "../../store/actions/navigationActions";
@@ -25,26 +25,26 @@ export function GameMenu() {
   }
 
   return (
-    <span style={{ display: "inline-block", marginLeft: 8 }}>
-      <Fab
-        size="medium"
-        aria-controls="simple-menu"
+    <>
+      <IconButton
+        aria-controls="game-menu"
         aria-haspopup="true"
         onClick={handleClick}
+        sx={{ color: "text.secondary" }}
       >
-        <MoreVertIcon aria-label="menu" />
-      </Fab>
+        <MoreVertIcon />
+      </IconButton>
       <Menu
-        id="simple-menu"
+        id="game-menu"
         anchorEl={anchorEl}
         keepMounted
         open={Boolean(anchorEl)}
         onClose={handleClose}
-        anchorOrigin={{ vertical: "top", horizontal: "center" }}
-        transformOrigin={{ vertical: "bottom", horizontal: "center" }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
       >
         <MenuItem onClick={leaveGame}>Leave current game</MenuItem>
       </Menu>
-    </span>
+    </>
   );
 }
