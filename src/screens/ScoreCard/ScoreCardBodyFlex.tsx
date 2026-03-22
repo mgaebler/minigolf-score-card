@@ -1,7 +1,5 @@
-import { Button, Grid } from "@mui/material";
-import type { GridProps } from "@mui/material/Grid";
-import CheckIcon from "@mui/icons-material/CheckCircle";
-import { grey, green } from "@mui/material/colors";
+import { Grid } from "@mui/material";
+import { grey } from "@mui/material/colors";
 import { styled } from "@mui/material/styles";
 import { useDispatch } from "react-redux";
 
@@ -17,47 +15,44 @@ import { ScoreMenu } from "./ScoreMenu";
 const Table = styled("div")({
   display: "flex",
   flexDirection: "column",
-  width: "100vw",
-  height: "80vh",
+  width: "100%",
+  height: "calc(100dvh - 72px)",
 });
 
 const TableHead = styled("div")(({ theme }) => ({
-  flexBasis: 40,
+  flexShrink: 0,
+  height: 36,
+  display: "flex",
+  alignItems: "center",
   borderBottom: `thin solid ${grey[500]}`,
-  marginTop: theme.spacing(2),
+  marginTop: theme.spacing(1),
 }));
 
 const TableBody = styled("div")({
-  flexBasis: "fit-content",
-  overflowY: "scroll",
+  flex: 1,
+  overflowY: "auto",
+  WebkitOverflowScrolling: "touch",
 });
 
 const TableFooter = styled("div")(({ theme }) => ({
-  flexBasis: 60,
+  flexShrink: 0,
+  height: 48,
+  display: "flex",
+  alignItems: "center",
   borderTop: `thin solid ${grey[500]}`,
-  paddingTop: theme.spacing(2),
 }));
 
-const TableRow = styled(Grid)({
-  borderBottom: `thin solid ${grey[200]}`,
+const TableRow = styled("div")({
+  display: "flex",
   alignItems: "center",
+  borderBottom: `thin solid ${grey[200]}`,
+  minHeight: 48,
 });
 
-const Item = styled("div")(({ theme }) => ({
-  marginLeft: theme.spacing(2),
-  marginRight: theme.spacing(2),
+const Cell = styled("div")(({ theme }) => ({
+  paddingLeft: theme.spacing(2),
+  paddingRight: theme.spacing(2),
 }));
-
-const GridItem = ({
-  children,
-  ...rest
-}: React.PropsWithChildren<GridProps>) => {
-  return (
-    <Grid item xs={4} {...rest}>
-      <Item>{children}</Item>
-    </Grid>
-  );
-};
 
 const ScoreCardBody = ({
   scoreCard,
@@ -83,72 +78,32 @@ const ScoreCardBody = ({
     );
   };
 
-  const handleAcceptClick = (entry: ScoreCardEntry) => {
-    const inputElement = document.getElementById(entry.id) as HTMLInputElement;
-    const value = inputElement ? inputElement.value : "0";
-    handleInput(entry, value);
-  };
-
-  const entryIsValid = (entry: ScoreCardEntry): boolean => {
-    return Boolean(entry.score && entry.score <= 7 && entry.score > 0);
-  };
-
-  const focusNextEntry = () => {
-    const nullScoreEntry = entries.find((entry) => entry.score === 0);
-    const entryElement =
-      nullScoreEntry && document.getElementById(nullScoreEntry.id);
-    entryElement && entryElement.focus();
-  };
-
-  const holeColWidth = 4;
-  const scoreColWidth = 4;
-  const validColWidth = 4;
-
-  setTimeout(() => active && focusNextEntry(), 300);
-
   return (
     <Table>
       <TableHead>
-        <Grid container>
-          <GridItem xs={holeColWidth}>Hole</GridItem>
-          <GridItem xs={scoreColWidth} sx={{ textAlign: "center" }}>
-            Score
-          </GridItem>
-        </Grid>
+        <Cell sx={{ flex: 1 }}>Hole</Cell>
+        <Cell sx={{ flex: 1, textAlign: "center" }}>Score</Cell>
       </TableHead>
 
       <TableBody>
         {entries.map((entry) => (
-          <TableRow container key={entry.id}>
-            <GridItem xs={holeColWidth}>{entry.name}</GridItem>
-
-            <GridItem xs={scoreColWidth} sx={{ textAlign: "center" }}>
+          <TableRow key={entry.id}>
+            <Cell sx={{ flex: 1 }}>{entry.name}</Cell>
+            <Cell sx={{ flex: 1, textAlign: "center" }}>
               <ScoreMenu
                 value={Number(entry.score) || 0}
                 onChange={(value) => handleInput(entry, value.toString())}
               />
-            </GridItem>
-
-            <GridItem xs={validColWidth}>
-              <Button onClick={() => handleAcceptClick(entry)}>
-                <CheckIcon
-                  sx={{
-                    color: entryIsValid(entry) ? green[500] : grey[500],
-                  }}
-                />
-              </Button>
-            </GridItem>
+            </Cell>
           </TableRow>
         ))}
       </TableBody>
 
       <TableFooter>
-        <Grid container>
-          <GridItem xs={holeColWidth}>Total:</GridItem>
-          <GridItem xs={scoreColWidth} sx={{ textAlign: "center" }}>
-            {getTotalScore(entries)}
-          </GridItem>
-        </Grid>
+        <Cell sx={{ flex: 1, fontWeight: "bold" }}>Total:</Cell>
+        <Cell sx={{ flex: 1, textAlign: "center", fontWeight: "bold" }}>
+          {getTotalScore(entries)}
+        </Cell>
       </TableFooter>
     </Table>
   );

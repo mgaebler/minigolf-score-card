@@ -10,8 +10,8 @@ const ScoreCardComp = ({
   active: boolean;
 }) => {
   return (
-    <Card style={{ borderRadius: 0 }}>
-      <CardContent style={{ padding: 0 }}>
+    <Card style={{ borderRadius: 0, width: "100%" }}>
+      <CardContent style={{ padding: 0 }} sx={{ "&:last-child": { pb: 0 } }}>
         <ScoreCardBody scoreCard={scoreCard} active={active} />
       </CardContent>
     </Card>

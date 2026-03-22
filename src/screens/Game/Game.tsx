@@ -1,10 +1,9 @@
 import { useState } from "react";
-import clsx from "clsx";
 import { SwipeableViews } from "../../components/SwipeableViews";
 import ScoreCardComp from "../ScoreCard/ScoreCard";
 import type { ScoreCard } from "../../store/models/ScoreCard";
 
-import { Grid, AppBar, Tabs, Tab, Fab, Zoom, Box } from "@mui/material";
+import { AppBar, Tabs, Tab, Fab, Zoom } from "@mui/material";
 import { green } from "@mui/material/colors";
 import { useTheme } from "@mui/material/styles";
 import ForwardIcon from "@mui/icons-material/Forward";
@@ -62,8 +61,8 @@ const Game = (props: { game: IGame }) => {
         }}
         unmountOnExit
       >
-        <Fab variant="extended" onClick={handleFabPress}>
-          <ForwardIcon />
+        <Fab size="medium" variant="extended" onClick={handleFabPress}>
+          <ForwardIcon sx={{ mr: 0.5 }} />
           {getNextPlayer().name}
         </Fab>
       </Zoom>
@@ -71,6 +70,7 @@ const Game = (props: { game: IGame }) => {
 
   const renderFinishFab = () => (
     <Fab
+      size="medium"
       variant="extended"
       sx={{
         ml: 1,
@@ -85,36 +85,52 @@ const Game = (props: { game: IGame }) => {
   );
 
   return (
-    <Grid container direction="row" justifyContent="center" alignItems="center">
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100dvh",
+        width: "100%",
+      }}
+    >
       <AppBar position="static" color="default">
-        <Tabs value={scoreCardIndex} onChange={handleChange}>
+        <Tabs
+          value={scoreCardIndex}
+          onChange={handleChange}
+          variant="scrollable"
+          scrollButtons="auto"
+        >
           {scoreCards.map((scoreCard) => (
             <Tab
               key={scoreCard.id}
               label={`${scoreCard.player.name} (${scoreCard.totalScore})`}
               icon={<FaceIcon style={{ color: scoreCard.player.color }} />}
+              sx={{ minHeight: 56, py: 0.5 }}
             />
           ))}
         </Tabs>
       </AppBar>
-      <SwipeableViews
-        index={scoreCardIndex}
-        onChangeIndex={(index) => setScoreCardIndex(index)}
-      >
-        {scoreCards.map((scoreCard: ScoreCard, key) => (
-          <ScoreCardComp
-            key={scoreCard.player.name}
-            scoreCard={scoreCard}
-            active={scoreCardIndex === key}
-          />
-        ))}
-      </SwipeableViews>
+
+      <div style={{ flex: 1, overflow: "hidden" }}>
+        <SwipeableViews
+          index={scoreCardIndex}
+          onChangeIndex={(index) => setScoreCardIndex(index)}
+        >
+          {scoreCards.map((scoreCard: ScoreCard, key) => (
+            <ScoreCardComp
+              key={scoreCard.player.name}
+              scoreCard={scoreCard}
+              active={scoreCardIndex === key}
+            />
+          ))}
+        </SwipeableViews>
+      </div>
 
       <FixedBottomContainer>
         {!gameIsComplete(game) ? renderPlayerFabs() : renderFinishFab()}
-        <GameMenu className={clsx()} />
+        <GameMenu />
       </FixedBottomContainer>
-    </Grid>
+    </div>
   );
 };
 

@@ -8,8 +8,14 @@ export const FixedBottomContainer: React.FC<{
     <Box
       sx={{
         position: "fixed",
-        bottom: (t) => t.spacing(4),
-        right: (t) => t.spacing(4),
+        bottom: (t) => ({
+          xs: `calc(${t.spacing(2)} + env(safe-area-inset-bottom))`,
+          sm: t.spacing(4),
+        }),
+        right: (t) => ({
+          xs: t.spacing(2),
+          sm: t.spacing(4),
+        }),
       }}
     >
       {children}

@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { changeRoute } from "../../store/actions/navigationActions";
 import { StartScreen } from "../StartScreen";
 
-export function GameMenu(props: { className?: string }) {
+export function GameMenu() {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const dispatch = useDispatch();
 
@@ -25,8 +25,9 @@ export function GameMenu(props: { className?: string }) {
   }
 
   return (
-    <span className={props.className} style={{ display: "inline-block" }}>
+    <span style={{ display: "inline-block", marginLeft: 8 }}>
       <Fab
+        size="medium"
         aria-controls="simple-menu"
         aria-haspopup="true"
         onClick={handleClick}

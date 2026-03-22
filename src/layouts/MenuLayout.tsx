@@ -12,8 +12,8 @@ const Root = styled("div")({
 const Main = styled("main")(({ theme }) => ({
   width: "auto",
   display: "block",
-  marginLeft: theme.spacing(3),
-  marginRight: theme.spacing(3),
+  marginLeft: theme.spacing(1),
+  marginRight: theme.spacing(1),
   [theme.breakpoints.up(448)]: {
     width: 400,
     marginLeft: "auto",
@@ -26,7 +26,10 @@ const StyledPaper = styled(Paper)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  padding: `${theme.spacing(2)} ${theme.spacing(3)} ${theme.spacing(3)}`,
+  padding: `${theme.spacing(2)} ${theme.spacing(2)} ${theme.spacing(2)}`,
+  [theme.breakpoints.up(448)]: {
+    padding: `${theme.spacing(2)} ${theme.spacing(3)} ${theme.spacing(3)}`,
+  },
 }));
 
 export default function MenuLayout({
